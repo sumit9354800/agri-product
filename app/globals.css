@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory font-sans text-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-accent/30 text-navy;
+  }
+  /* Accessible, visible focus everywhere */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-ivory;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md px-5 py-3 text-[0.95rem] font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-navy-900 shadow-sm hover:bg-accent-light;
+  }
+  .btn-primary {
+    @apply btn bg-navy text-ivory hover:bg-navy-700;
+  }
+  .btn-outline {
+    @apply btn border border-navy/25 bg-transparent text-navy hover:border-navy hover:bg-navy/5;
+  }
+  .btn-outline-light {
+    @apply btn border border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10;
+  }
+  .label {
+    @apply block text-sm font-medium text-charcoal;
+  }
+  .input {
+    @apply block w-full rounded-md border border-navy/15 bg-white px-3.5 py-2.5 text-[0.95rem] text-charcoal placeholder:text-charcoal-soft/60 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-accent/40 aria-[invalid=true]:border-red-600;
+    min-height: 2.75rem;
+  }
+  .accent-rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-accent/60 to-transparent;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-eyebrow text-accent-dark;
+  }
+  .footer-heading {
+    @apply mb-4 text-xs font-semibold uppercase tracking-eyebrow text-accent-light;
+  }
+  .carousel-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/20 text-navy transition-colors hover:bg-navy hover:text-ivory;
+  }
+  .prose-om p {
+    @apply mt-4 leading-relaxed text-charcoal-soft first:mt-0;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
