@@ -13,24 +13,38 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <Logo tone="light" withTagline />
           <p className="mt-5 max-w-sm text-sm leading-relaxed">
-            {site.legalName}. Fresh produce, spices and rice from Indian farms, graded and packed for global buyers.
+            {site.legalName}. Fresh produce, spices and rice from Indian farms,
+            graded and packed for global buyers.
           </p>
           <ul className="mt-6 space-y-3 text-sm">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <MapPin
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
               <address className="not-italic">
-                {a.street}, {a.locality} – {a.postalCode}, {a.region}, {a.country}
+                {a.street}, {a.locality} – {a.postalCode}, {a.region},{" "}
+                {a.country}
               </address>
             </li>
             <li className="flex gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              <Phone
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
               <a href={site.contact.phoneHref} className="hover:text-ivory">
                 {site.contact.phoneDisplay}
               </a>
             </li>
             <li className="flex gap-3">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <a href={`mailto:${site.contact.email}`} className="break-all hover:text-ivory">
+              <Mail
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <a
+                href={`mailto:${site.contact.email}`}
+                className="break-all hover:text-ivory"
+              >
                 {site.contact.email}
               </a>
             </li>
@@ -55,7 +69,10 @@ export default function Footer() {
           <ul className="space-y-2.5 text-sm">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/products?category=${c.id}`} className="hover:text-ivory">
+                <Link
+                  href={`/products?category=${c.id}`}
+                  className="hover:text-ivory"
+                >
                   {c.name}
                 </Link>
               </li>
@@ -72,7 +89,10 @@ export default function Footer() {
           <h2 className="footer-heading">Registrations</h2>
           <ul className="flex flex-wrap gap-2">
             {certifications.map((c) => (
-              <li key={c.id} className="rounded-sm border border-ivory/15 px-2.5 py-1 text-xs font-semibold tracking-wide text-ivory/85">
+              <li
+                key={c.id}
+                className="rounded-sm border border-ivory/15 px-2.5 py-1 text-xs font-semibold tracking-wide text-ivory/85"
+              >
                 {c.short}
               </li>
             ))}
@@ -90,7 +110,17 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
-          <p>Cookie-free website. No tracking without consent.</p>
+          <p>
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://www.alfasolution.com"
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-ivory/80 underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent-light"
+            >
+              Alfa Solution ❤️
+            </a>
+          </p>
         </div>
       </div>
     </footer>
