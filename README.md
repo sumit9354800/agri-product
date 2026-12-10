@@ -65,7 +65,7 @@ All products live in **`data/products.ts`**.
   descriptor: "Salem and Erode finger", // one short line under the name
   description: "Two or three sentences for the product page.",
   images: [images.turmeric],        // first image is the main photo
-  featured: false,                  // true = shows in the home page carousel
+  featured: false,                  // true = shows under "Popular" on the home page
   specsConfirmed: false,            // set true once the client has checked the specs
   specs: {
     varieties: "...",
@@ -171,7 +171,7 @@ app/
   api/rfq/route.ts        Quote request API (Zod validation, save, emails, rate limit, honeypot)
   sitemap.ts  robots.ts  opengraph-image.tsx  not-found.tsx  loading.tsx  error.tsx
 components/               Header, Footer, ProductCard, SectionHeading, RFQForm, QuoteBasket,
-                          TrustBar, Timeline, FeaturedCarousel, ProductGallery, CTABanner, …
+                          TrustBar, Timeline, HomeProducts, ProductGallery, CTABanner, …
 data/                     products.ts, site.ts, images.ts, content.ts  ← edit content here
 lib/                      rfq-schema.ts (Zod), email.ts, storage.ts, i18n/, utils.ts
 public/images/            Real photos go here (folders ready)

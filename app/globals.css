@@ -56,9 +56,6 @@
   .footer-heading {
     @apply mb-4 text-xs font-semibold uppercase tracking-eyebrow text-accent-light;
   }
-  .carousel-btn {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/20 text-navy transition-colors hover:bg-navy hover:text-ivory;
-  }
   .prose-om p {
     @apply mt-4 leading-relaxed text-charcoal-soft first:mt-0;
   }

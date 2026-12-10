@@ -16,10 +16,10 @@ import SectionHeading from "@/components/SectionHeading";
 import TrustBar from "@/components/TrustBar";
 import Timeline from "@/components/Timeline";
 import { exportSteps } from "@/data/content";
-import FeaturedCarousel from "@/components/FeaturedCarousel";
+import HomeProducts from "@/components/HomeProducts";
 import CTABanner from "@/components/CTABanner";
 import PlaceholderTag from "@/components/PlaceholderTag";
-import { categories, featuredProducts, products } from "@/data/products";
+import { categories, products } from "@/data/products";
 import { images } from "@/data/images";
 
 
@@ -39,24 +39,26 @@ const buyers = [
 ];
 
 export default function HomePage() {
-  const featured = featuredProducts();
   return (
     <>
       {/* 2. HERO */}
       <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-navy pb-16 pt-40 sm:pb-24">
         <SmartImage src={images.hero} alt="Fresh fruit and vegetables stacked at an Indian market" fill priority sizes="100vw" className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900 via-navy/75 to-navy/30" aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/70 to-transparent" aria-hidden="true" />
+        {/* Overlays: kept light so the photo stays clear; darker only behind the text (left), the stats (bottom) and the header (top). */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/80 via-navy-900/40 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-navy-900/80 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-navy-900/60 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-navy-900/25 sm:hidden" aria-hidden="true" />
         <div className="container">
           <div className="max-w-3xl">
             <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-light">
               <span className="h-px w-10 bg-accent" aria-hidden="true" />
               Agri export from India
             </p>
-            <h1 className="font-serif text-[2.75rem] leading-[1.02] tracking-tight text-ivory sm:text-6xl lg:text-7xl">
+            <h1 className="font-serif text-[2.75rem] leading-[1.02] tracking-tight text-ivory [text-shadow:0_2px_24px_rgba(8,22,44,0.55)] sm:text-6xl lg:text-7xl">
               Indian Harvests, <em className="font-normal italic text-accent-light">Delivered</em> to the World.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/85 sm:text-xl">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/90 [text-shadow:0_1px_12px_rgba(8,22,44,0.6)] sm:text-xl">
               Fresh produce, spices and rice, sourced directly from farms, graded with care, packed for global trade.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -117,12 +119,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. FEATURED */}
+      {/* 5. PRODUCTS */}
       <section className="bg-mist py-20 sm:py-28">
         <div className="container">
-          <SectionHeading eyebrow="Featured" title="Most requested by our buyers" intro="Add several products to your quote list and send one request." />
-          <div className="mt-6">
-            <FeaturedCarousel products={featured} />
+          <SectionHeading eyebrow="Our products" title="Browse what we export" intro="Add several products to your quote list and send one request." />
+          <div className="mt-10">
+            <HomeProducts />
           </div>
         </div>
       </section>

@@ -117,7 +117,7 @@ export default async function ProductPage({ params }: Params) {
         <section className="bg-mist py-16 sm:py-20">
           <div className="container">
             <SectionHeading eyebrow="Related" title={`More ${cat.name.toLowerCase()}`} />
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {related.map((r) => (
                 <li key={r.slug}><ProductCard product={r} /></li>
               ))}
