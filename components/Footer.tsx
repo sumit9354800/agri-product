@@ -113,7 +113,7 @@ export default function Footer() {
           <p>
             Designed &amp; Developed by{" "}
             <a
-              href="https://www.alfasolution.com"
+              href="https://www.alfasolution.net"
               target="_blank"
               rel="noopener"
               className="font-medium text-ivory/80 underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent-light"
